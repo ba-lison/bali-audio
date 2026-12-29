@@ -1,11 +1,13 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/capa-escuro.png">
-  <img src="assets/capa-claro.png" alt="Bali.Audio · A saída de som do Windows num atalho, só com o que você usa" width="1280">
+  <source media="(max-width: 599px) and (prefers-color-scheme: dark)" srcset="assets/readme/capa-celular-escuro.png">
+  <source media="(max-width: 599px)" srcset="assets/readme/capa-celular-claro.png">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/capa-escuro.png">
+  <img src="assets/readme/capa-claro.png" alt="Bali.Audio · Escolha onde o som toca. Uma pessoa troca a saída de som entre fones de ouvido e uma caixa." width="1280">
 </picture>
 
 <h1 align="center">Bali.Audio</h1>
 
-<p align="center">No Windows, trocar do fone para a caixa de som passa por um painel que lista até as saídas que você nunca usa. O Bali.Audio abre um painel com a cara do Windows 11, só com as suas saídas, num atalho de teclado. Você clica e o som muda, e cada aplicativo pode tocar numa saída diferente.</p>
+<p align="center">Escolha a saída de áudio no Windows 11 por um atalho de teclado. Personalize a lista de dispositivos e defina onde cada aplicativo toca.</p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Vers%C3%A3o-0.1.0-2347B0?style=flat-square" alt="Versão 0.1.0">
@@ -23,16 +25,7 @@
 
 ## Sobre o projeto
 
-Quem alterna entre fone, caixa de som e TV conhece estas situações:
-
-- Você coloca o fone e o som continua saindo na caixa até você achar o painel certo.
-- O painel do Windows mostra saídas virtuais e portas HDMI que você nunca usa.
-- Você quer a música na caixa e o jogo no fone, e essa opção fica escondida em Configurações.
-- Vai jogar na TV e precisa lembrar de trocar a saída antes de começar e depois de terminar.
-
-O Bali.Audio fica na bandeja do Windows e resolve isso num painel pequeno, no mesmo canto e no mesmo estilo do painel de som do sistema. Ele usa as configurações de áudio do próprio Windows: não instala driver e não processa o som.
-
-O que muda:
+O Bali.Audio fica na bandeja do Windows. Abra o painel, escolha uma saída e o Windows passa a tocar o som nela. O aplicativo usa as configurações do sistema, sem instalar drivers nem processar o áudio. Funciona localmente, sem conta.
 
 - **Você troca em um gesto.** `Ctrl+Alt+A` abre o painel e `Ctrl+Alt+S` passa para a próxima saída sem abrir nada. Os dois atalhos podem ser trocados.
 - **Você só vê o que usa.** Você escolhe quais saídas aparecem e dá a cada uma o nome e o ícone que quiser.
@@ -81,7 +74,7 @@ Requisitos:
 
 | Requisito | Por quê |
 | --- | --- |
-| Windows 11 | É o sistema testado. O painel usa o WebView2, que já vem no Windows 11. |
+| Windows 11 | O painel usa o WebView2 que acompanha o sistema. |
 | [Rust](https://rustup.rs) estável | Compila o aplicativo. |
 | Visual Studio Build Tools com a carga **Desenvolvimento para desktop com C++** | O Rust usa o compilador da Microsoft no Windows. |
 
@@ -122,15 +115,9 @@ Para rodar os testes: `cargo test`, dentro de `src-tauri`. Eles leem as saídas 
 | Problemas e sugestões | [Issues](https://github.com/ba-lison/bali-audio/issues) |
 | Preferências salvas | `%APPDATA%\dev.bali.audio\config.json` |
 
-### Dúvidas
+Para desfazer a escolha de um aplicativo, selecione **Saída padrão** no painel. Se a saída demorar a mudar, pause e retome a reprodução. Para redefinir todas as saídas, abra Configurações > Sistema > Som > Mixer de volume > Redefinir.
 
-**Precisa de internet ou de conta?** Não. O aplicativo roda só no seu computador e não envia nada.
-
-**E se a saída de um app ficar errada?** Abra o app no painel e escolha **Saída padrão**. Também dá para limpar tudo em Configurações > Sistema > Som > Mixer de volume > Redefinir.
-
-**Por que um app não mudou de saída?** Alguns aplicativos só trocam quando reiniciam o som. Pause e dê play de novo.
-
-**Funciona no Windows 10?** Não foi testado.
+O suporte ao Windows 10 não está confirmado.
 
 ### Limites conhecidos
 
@@ -152,10 +139,12 @@ Distribuído sob a [licença MIT](LICENSE).
 ---
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/assinatura-escuro.svg">
-    <img src="assets/assinatura-claro.svg" alt="Alison · BALISON" width="280">
-  </picture>
+  <a href="https://github.com/ba-lison">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/readme/assinatura-escuro.svg">
+      <img src="assets/readme/assinatura-claro.svg" alt="Alison · BALISON" width="110">
+    </picture>
+  </a>
   <br>
   <sub>Tecnologia com traço humano.</sub>
 </p>
